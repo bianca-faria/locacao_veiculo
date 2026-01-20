@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: vehicle-rental-system
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/locacao}
+    username: ${SPRING_DATASOURCE_USERNAME:locacao}
+    password: ${SPRING_DATASOURCE_PASSWORD:123}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

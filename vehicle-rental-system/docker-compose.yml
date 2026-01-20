@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16
+    container_name: locacao-db
+    environment:
+      POSTGRES_DB: locacao
+      POSTGRES_USER: locacao
+      POSTGRES_PASSWORD: locacao
+    ports:
+      - "5432:5432"
+    volumes:
+      - locacao_pgdata:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+    container_name: locacao-api
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/locacao
+      SPRING_DATASOURCE_USERNAME: locacao
+      SPRING_DATASOURCE_PASSWORD: 123
+      SERVER_PORT: 8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+volumes:
+  locacao_pgdata:
